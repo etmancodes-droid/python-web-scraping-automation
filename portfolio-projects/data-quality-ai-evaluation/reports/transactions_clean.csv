@@ -1,0 +1,14 @@
+transaction_id,transaction_date,city,status,amount,customer_email
+T1001,2026-10-01,Cairo,completed,1250.0,a1@example.com
+T1002,2026-10-01,Alexandria,completed,840.5,a2@example.com
+T1003,2026-10-02,Giza,pending,320.0,a3@example.com
+T1005,2026-10-03,Alexandria,cancelled,0.0,a5@example.com
+T1007,2026-10-04,Giza,completed,560.0,a7@example.com
+T1011,2026-10-06,Alexandria,completed,990.0,a11@example.com
+T1012,2026-10-06,Giza,completed,1100.0,a12@example.com
+T1014,2026-10-07,Cairo,completed,450.0,a14@example.com
+T1016,2026-10-08,Cairo,pending,275.0,a16@example.com
+T1017,2026-10-08,Giza,completed,1800.0,a17@example.com
+T1018,2026-10-09,Cairo,completed,650.0,a18@example.com
+T1019,2026-10-09,Alexandria,completed,720.0,a19@example.com
+T1020,2026-10-10,Giza,completed,330.0,a20@example.com
