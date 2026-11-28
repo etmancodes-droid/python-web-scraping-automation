@@ -1,0 +1,1 @@
+document.getElementById('year').textContent=new Date().getFullYear();document.getElementById('lang').addEventListener('click',()=>{alert('Arabic version is available in the downloadable portfolio package. This GitHub starter currently uses English content.');});
