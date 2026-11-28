@@ -1,4 +1,5 @@
 name: Deploy portfolio site
+
 on:
   push:
     branches: [main]
@@ -6,26 +7,59 @@ on:
       - 'portfolio-site/**'
       - '.github/workflows/deploy-portfolio.yml'
   workflow_dispatch:
+
 permissions:
   contents: read
+  actions: write
   pages: write
   id-token: write
+
 concurrency:
-  group: pages
+  group: portfolio-pages
   cancel-in-progress: true
+
 jobs:
   deploy:
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+
+      # GitHub Pages artifacts survive a failed job retry. Remove artifacts
+      # from an earlier attempt of THIS run before uploading a fresh one.
+      - name: Remove stale Pages artifacts from previous attempts
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              run_id: context.runId,
+              name: 'github-pages',
+            });
+            for (const artifact of data.artifacts) {
+              core.info(`Deleting stale Pages artifact ${artifact.id}`);
+              await github.rest.actions.deleteArtifact({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                artifact_id: artifact.id,
+              });
+            }
+
+      - name: Verify portfolio files
+        run: |
+          test -s portfolio-site/index.html
+          test -s portfolio-site/style.css
+          echo "Portfolio files are present."
+
       - name: Upload static site
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: portfolio-site
+
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
