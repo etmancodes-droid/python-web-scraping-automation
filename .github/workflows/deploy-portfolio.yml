@@ -52,7 +52,7 @@ jobs:
       - name: Verify portfolio files
         run: |
           test -s portfolio-site/index.html
-          test -s portfolio-site/style.css
+          test -s portfolio-site/styles.css
           echo "Portfolio files are present."
 
       - name: Upload static site
