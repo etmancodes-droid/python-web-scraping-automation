@@ -1,0 +1,10 @@
+row_number,transaction_id,column,rule
+13,T1012,transaction_id,Duplicate transaction ID
+14,T1012,transaction_id,Duplicate transaction ID
+11,T1010,amount,Missing amount
+16,T1015,amount,Missing amount
+5,T1004,amount,Negative amount
+10,T1009,status,Invalid status
+7,T1006,customer_email,Invalid or missing email
+16,T1015,customer_email,Invalid or missing email
+9,T1008,transaction_date,Invalid date
